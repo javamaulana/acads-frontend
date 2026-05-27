@@ -1,8 +1,17 @@
 @import "tailwindcss";
+@import "plyr-react/plyr.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: #a3e635;
+  --secondary: #f97316;
+  --card: #18181b;
+  --border: #27272a;
+  --plyr-color-main: #a3e635;
+  --plyr-video-control-color-hover: #09090b;
+  --plyr-video-control-background-hover: #a3e635;
+  --plyr-range-fill-background: #a3e635;
 }
 
 @theme inline {
@@ -12,15 +21,96 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #09090b;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, rgb(163 230 53 / 0.12), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgb(249 115 22 / 0.1), transparent 25rem),
+    #09090b;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Inter, Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+::selection {
+  background: #a3e635;
+  color: #09090b;
+}
+
+.premium-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.acads-card {
+  border: 1px solid #27272a;
+  background: linear-gradient(180deg, rgb(39 39 42 / 0.72), rgb(24 24 27 / 0.92));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.35);
+}
+
+.lime-glow {
+  box-shadow:
+    0 0 0 1px rgb(163 230 53 / 0.22),
+    0 24px 80px rgb(163 230 53 / 0.12);
+}
+
+.orange-progress {
+  background: linear-gradient(90deg, #f97316, #a3e635);
+}
+
+.plyr {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #000;
+  font-family: var(--font-geist-sans), Inter, Arial, Helvetica, sans-serif;
+}
+
+.plyr--video {
+  border: 1px solid #27272a;
+}
+
+.plyr__control--overlaid {
+  background: #a3e635;
+  color: #09090b;
+}
+
+.plyr__control--overlaid:hover {
+  background: #bef264;
+  color: #09090b;
+}
+
+.plyr__controls {
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
 }
